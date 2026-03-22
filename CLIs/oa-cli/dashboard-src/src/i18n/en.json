@@ -1,0 +1,99 @@
+{
+  "common": {
+    "loading": "Loading",
+    "connectionError": "Connection Error",
+    "ensureApiServer": "Ensure API server is running: {{code}}oa serve{{code}}",
+    "oaDashboard": "OA Dashboard",
+    "machineBetter": "Is our machine getting better?",
+    "systemHealth": "System Health",
+    "mechanism": "Mechanism"
+  },
+  "tabs": {
+    "systemHealth": "System Health",
+    "mechanism": "Mechanism"
+  },
+  "health": {
+    "overall": "Overall",
+    "goals": "Goals",
+    "healthy": "Healthy",
+    "warning": "Warning",
+    "critical": "Critical",
+    "lastCollected": "Last Collected"
+  },
+  "goals": {
+    "cronReliability": {
+      "name": "Cron Reliability",
+      "successRate": {
+        "name": "Success Rate",
+        "definition": "Percentage of cron jobs that ran and completed without error",
+        "purpose": "Baseline count of healthy executions"
+      },
+      "succeeded": "Succeeded",
+      "failed": "Failed",
+      "missed": "Missed",
+      "succeededDesc": "Cron job ran and completed without error",
+      "failedDesc": "Identifies broken automation requiring fix",
+      "missedDesc": "Scheduled time slot with no run attempt recorded"
+    },
+    "teamHealth": {
+      "name": "Team Health",
+      "activeAgentCount": {
+        "name": "Active Agent Count",
+        "definition": "Agents with sessions today",
+        "purpose": "Track which agents are actively working"
+      },
+      "memoryDiscipline": {
+        "name": "Memory Discipline",
+        "definition": "Percentage of agents that logged to memory",
+        "purpose": "Measure documentation consistency"
+      },
+      "sessionsPerDay": {
+        "name": "Sessions per Day",
+        "definition": "Total sessions across all agents per day",
+        "purpose": "Measure overall team activity"
+      },
+      "memoryLogged": {
+        "name": "Memory Logged",
+        "definition": "Number of agents that wrote memory files per day",
+        "purpose": "Compare agent consistency over time"
+      },
+      "daysActive": {
+        "name": "Days Active",
+        "definition": "Days active vs days with sessions per agent",
+        "purpose": "Compare agent consistency over time"
+      }
+    }
+  },
+  "mechanism": {
+    "title": "Mechanism View",
+    "noTraces": "No traces available",
+    "traceDetails": "Trace Details",
+    "traceId": "Trace ID",
+    "duration": "Duration",
+    "service": "Service",
+    "status": "Status",
+    "attributes": "Attributes",
+    "spans": "Spans",
+    "startTime": "Start Time",
+    "endTime": "End Time",
+    "success": "Success",
+    "failure": "Failure"
+  },
+  "footer": {
+    "oaOperationalAnalytics": "OA — Operational Analytics"
+  },
+  "chart": {
+    "sessions": "Sessions",
+    "successRate": "Success Rate"
+  },
+  "metrics": {
+    "definition": "Definition",
+    "purpose": "Purpose",
+    "noData": "No data"
+  },
+  "status": {
+    "healthy": "healthy",
+    "warning": "warning",
+    "critical": "critical"
+  }
+}

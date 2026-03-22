@@ -1,13 +1,23 @@
 import { useState } from "react";
+import { useTranslation } from "react-i18next";
 import { motion, AnimatePresence } from "framer-motion";
 import { useOAData } from "./hooks/useOAData";
 import { SystemHealth } from "./components/SystemHealth";
 import { MechanismView } from "./components/MechanismView";
+import "./i18n/config";
+
 type Tab = "system-health" | "mechanism";
 
 export default function App() {
+  const { t, i18n } = useTranslation();
   const [activeTab, setActiveTab] = useState<Tab>("system-health");
   const { goals, health, traces, cronRuns, teamHealth, goalMetrics, isLoading, error } = useOAData(30_000);
+
+  const changeLanguage = (lng: string) => {
+    i18n.changeLanguage(lng);
+  };
+
+  const currentLanguage = i18n.language || 'zh';
 
   return (
     <div className="min-h-screen">
@@ -16,18 +26,19 @@ export default function App() {
         <div className="flex items-center justify-between mb-6">
           <div>
             <h1 className="text-xl font-bold text-gray-900 tracking-tight">
-              OA Dashboard
+              {t('common.oaDashboard')}
             </h1>
             <p className="text-xs text-gray-400 mt-0.5">
-              Is our machine getting better?
+              {t('common.machineBetter')}
             </p>
           </div>
 
-          <nav className="flex gap-6">
+          <nav className="flex gap-6 items-center">
+            {/* Tabs */}
             {([
-              ["system-health", "System Health"],
-              ["mechanism", "Mechanism"],
-            ] as [Tab, string][]).map(([tab, label]) => (
+              ["system-health", "tabs.systemHealth"],
+              ["mechanism", "tabs.mechanism"],
+            ] as [Tab, string][]).map(([tab, labelKey]) => (
               <button
                 key={tab}
                 onClick={() => setActiveTab(tab)}
@@ -35,9 +46,33 @@ export default function App() {
                   activeTab === tab ? "tab-active" : "tab-inactive"
                 }`}
               >
-                {label}
+                {t(labelKey)}
               </button>
             ))}
+
+            {/* Language Switcher - at the end */}
+            <div className="flex gap-2">
+              <button
+                onClick={() => changeLanguage('zh')}
+                className={`px-3 py-1 text-sm transition-all rounded ${
+                  currentLanguage === 'zh'
+                    ? 'bg-blue-100 text-blue-700 font-semibold'
+                    : 'text-gray-400 hover:text-gray-600'
+                }`}
+              >
+                中文
+              </button>
+              <button
+                onClick={() => changeLanguage('en')}
+                className={`px-3 py-1 text-sm transition-all rounded ${
+                  currentLanguage === 'en'
+                    ? 'bg-blue-100 text-blue-700 font-semibold'
+                    : 'text-gray-400 hover:text-gray-600'
+                }`}
+              >
+                EN
+              </button>
+            </div>
           </nav>
         </div>
 
@@ -59,7 +94,7 @@ export default function App() {
                   style={{ borderTopColor: "#60A5FA" }}
                 />
                 <p className="text-[10px] text-gray-400 uppercase tracking-[0.3em] font-mono">
-                  Loading
+                  {t('common.loading')}
                 </p>
               </div>
             </motion.div>
@@ -72,10 +107,10 @@ export default function App() {
               className="flex items-center justify-center py-32"
             >
               <div className="glass-card p-8 max-w-md text-center space-y-3">
-                <p className="text-sm text-gray-600">Connection Error</p>
+                <p className="text-sm text-gray-600">{t('common.connectionError')}</p>
                 <p className="text-xs text-gray-400 font-mono">{error}</p>
                 <p className="text-[10px] text-gray-400">
-                  Ensure the API server is running: <code>oa serve</code>
+                  {t('common.ensureApiServer', { code: '<code>oa serve</code>' })}
                 </p>
               </div>
             </motion.div>
@@ -114,7 +149,7 @@ export default function App() {
           transition={{ delay: 0.8 }}
         >
           <span className="text-[10px] text-gray-300 font-mono tracking-wider uppercase">
-            OA — Operational Analytics
+            {t('footer.oaOperationalAnalytics')}
           </span>
         </motion.div>
       </div>

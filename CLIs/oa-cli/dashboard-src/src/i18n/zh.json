@@ -1,0 +1,99 @@
+{
+  "common": {
+    "loading": "加载中",
+    "connectionError": "连接错误",
+    "ensureApiServer": "确保 API 服务器正在运行：{{code}}oa serve{{code}}",
+    "oaDashboard": "OA 仪表板",
+    "machineBetter": "我们的机器正在变得更好吗？",
+    "systemHealth": "系统健康",
+    "mechanism": "机制"
+  },
+  "tabs": {
+    "systemHealth": "系统健康",
+    "mechanism": "机制"
+  },
+  "health": {
+    "overall": "总体状态",
+    "goals": "目标",
+    "healthy": "健康",
+    "warning": "警告",
+    "critical": "严重",
+    "lastCollected": "最后收集"
+  },
+  "goals": {
+    "cronReliability": {
+      "name": "Cron 可靠性",
+      "successRate": {
+        "name": "成功率",
+        "definition": "成功运行且没有错误的 Cron 任务百分比",
+        "purpose": "健康执行的基础计数"
+      },
+      "succeeded": "成功",
+      "failed": "失败",
+      "missed": "错过",
+      "succeededDesc": "Cron 任务运行并成功完成",
+      "failedDesc": "识别需要修复的损坏自动化",
+      "missedDesc": "计划时间槽没有记录运行尝试"
+    },
+    "teamHealth": {
+      "name": "团队健康",
+      "activeAgentCount": {
+        "name": "活跃代理数",
+        "definition": "今天有会话的代理",
+        "purpose": "跟踪哪些代理正在积极工作"
+      },
+      "memoryDiscipline": {
+        "name": "记忆纪律",
+        "definition": "记录到记忆的代理百分比",
+        "purpose": "衡量文档一致性"
+      },
+      "sessionsPerDay": {
+        "name": "每日会话数",
+        "definition": "所有代理每天的总会话数",
+        "purpose": "衡量整体团队活动"
+      },
+      "memoryLogged": {
+        "name": "已记录记忆",
+        "definition": "每天写入记忆文件的代理数量",
+        "purpose": "比较代理随时间的一致性"
+      },
+      "daysActive": {
+        "name": "活跃天数",
+        "definition": "每个代理的活跃天数与会话天数",
+        "purpose": "比较代理随时间的一致性"
+      }
+    }
+  },
+  "mechanism": {
+    "title": "机制视图",
+    "noTraces": "没有可用的追踪",
+    "traceDetails": "追踪详情",
+    "traceId": "追踪 ID",
+    "duration": "持续时间",
+    "service": "服务",
+    "status": "状态",
+    "attributes": "属性",
+    "spans": "跨度",
+    "startTime": "开始时间",
+    "endTime": "结束时间",
+    "success": "成功",
+    "failure": "失败"
+  },
+  "footer": {
+    "oaOperationalAnalytics": "OA — 运营分析"
+  },
+  "chart": {
+    "sessions": "会话",
+    "successRate": "成功率"
+  },
+  "metrics": {
+    "definition": "定义",
+    "purpose": "目的",
+    "noData": "无数据"
+  },
+  "status": {
+    "healthy": "健康",
+    "warning": "警告",
+    "critical": "严重"
+  }
+}
